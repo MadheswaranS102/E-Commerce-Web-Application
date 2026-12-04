@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase | Online Store</title>
+<style>
+:root{--ink:#172033;--muted:#697386;--brand:#5b55d9;--brand2:#4039bd;--bg:#f5f6fb;--card:#fff;--line:#e8eaf1;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:24px}
+.logo{font-size:24px;font-weight:800;color:var(--brand);letter-spacing:-1px}.search{flex:1;display:flex;background:#f3f4f8;border-radius:12px;padding:0 14px}.search input{border:0;outline:0;background:transparent;padding:13px;width:100%;font-size:14px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650}.primary{background:var(--brand);color:#fff}.primary:hover{background:var(--brand2)}.ghost{background:#f0efff;color:var(--brand)}.nav-actions{display:flex;gap:9px;align-items:center}
+main{max-width:1180px;margin:28px auto;padding:0 22px}.hero{background:linear-gradient(115deg,#24205f,#655ee7);color:white;border-radius:22px;padding:42px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;min-height:220px}
+.hero h1{font-size:clamp(28px,4vw,43px);margin:0 0 12px;letter-spacing:-1.5px}.hero p{color:#e1e0ff;margin:0 0 22px}.hero-art{font-size:105px;filter:drop-shadow(0 15px 18px #17134c88)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 16px}.section-head h2{margin:0;font-size:23px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#fff;color:var(--muted);border:1px solid var(--line)}.filter.active{background:#eeedff;color:var(--brand);border-color:#d8d5ff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #20254a12}.product-img{height:170px;display:grid;place-items:center;font-size:72px;background:linear-gradient(135deg,#f0f0ff,#f8f8fc)}.product-info{padding:15px}.tag{font-size:11px;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.6px}.product h3{font-size:16px;margin:7px 0}.desc{font-size:13px;color:var(--muted);min-height:34px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-size:18px;font-weight:800}.add{background:var(--brand);color:#fff;padding:9px 12px}
+footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:13px}
+.overlay{position:fixed;inset:0;background:#11182766;z-index:10;display:none;justify-content:flex-end}.panel{background:white;width:min(440px,100%);height:100%;padding:24px;overflow:auto;box-shadow:-10px 0 40px #0002}.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{margin:0}.close{background:#f1f2f6;font-size:18px}.cart-item{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cart-icon{font-size:32px;background:#f4f4ff;padding:10px;border-radius:12px}.cart-item-info{flex:1}.cart-item-info small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{padding:4px 9px;background:#f0efff;color:var(--brand)}.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin:22px 0}.full{width:100%}.empty{text-align:center;color:var(--muted);padding:50px 10px}
+.modal-wrap{position:fixed;inset:0;background:#11182788;display:none;place-items:center;z-index:20;padding:15px}.modal{background:#fff;border-radius:18px;padding:25px;width:min(430px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin-top:0}.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit;outline-color:var(--brand)}.hint{font-size:12px;color:var(--muted);line-height:1.5}.admin-box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:24px;display:none}.admin-box h2{margin-top:0}.admin-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px}.admin-form input,.admin-form select{min-width:0;padding:10px;border:1px solid var(--line);border-radius:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:12px 18px;border-radius:10px;display:none;z-index:30}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.admin-form{grid-template-columns:1fr 1fr}.hero-art{font-size:75px}}
+@media(max-width:560px){.nav{gap:10px;padding:12px}.logo{font-size:20px}.search{display:none}.nav-actions{margin-left:auto}.nav-actions button{padding:9px 10px}.hero{padding:28px 22px}.hero-art{font-size:55px}.grid{gap:11px}.product-img{height:125px;font-size:55px}.product-info{padding:11px}.section-head{align-items:flex-start;gap:12px;flex-direction:column}.admin-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">ShopEase.</div>
+  <div class="search"><span style="align-self:center">⌕</span><input id="searchInput" placeholder="Search products..." oninput="renderProducts()"></div>
+  <div class="nav-actions"><button class="ghost" onclick="openLogin()" id="accountBtn">Sign in</button><button class="primary" onclick="openCart()">Cart <span id="cartCount">0</span></button></div>
+</div></header>
+<main>
+  <section class="hero"><div><h1>Find your everyday<br>essentials.</h1><p>Great products. Simple shopping. Delivered with care.</p><button style="background:white;color:#4039bd" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop now&nbsp; →</button></div><div class="hero-art">🛍️</div></section>
+  <div class="section-head" id="products"><h2>Explore products</h2><div class="filters" id="filters"></div></div>
+  <section class="grid" id="productGrid"></section>
+  <section class="admin-box" id="adminBox"><h2>Admin · Product management</h2><p class="hint">Add a product to the demo catalogue. Changes are saved in this browser.</p><div class="admin-form">
+    <input id="newName" placeholder="Product name"><input id="newPrice" type="number" min="1" placeholder="Price (₹)"><select id="newCategory"><option>Electronics</option><option>Fashion</option><option>Home</option><option>Accessories</option></select><button class="primary" onclick="addProduct()">Add product</button>
+  </div></section>
+</main>
+<footer>© 2026 ShopEase · Demo e-commerce frontend</footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="panel"><div class="panel-head"><h2>Your cart</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="cartBottom"></div></aside></div>
+<div class="modal-wrap" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal"><div class="panel-head"><h2>Welcome back</h2><button class="close" onclick="closeLogin()">×</button></div><p class="hint">Sign in to continue. Use the demo credentials below to explore role-based screens.</p>
+  <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter password"></div>
+  <div class="field"><label>Demo role</label><select id="loginRole"><option value="user">User</option><option value="admin">Admin</option></select></div><button class="primary full" onclick="login()">Sign in</button><p class="hint">Demo: enter any email and password, then choose User or Admin. Real authentication requires a backend.</p>
+</div></div>
+<div class="modal-wrap" id="checkoutModal" onclick="if(event.target===this)closeCheckout()"><div class="modal"><div class="panel-head"><h2>Checkout</h2><button class="close" onclick="closeCheckout()">×</button></div><div class="field"><label>Full name</label><input id="buyerName" placeholder="Your name"></div><div class="field"><label>Delivery address</label><textarea id="buyerAddress" rows="3" placeholder="Street, city, PIN code"></textarea></div><div class="field"><label>Payment method</label><select id="payment"><option>Cash on Delivery</option><option>Demo UPI</option></select></div><button class="primary full" onclick="placeOrder()">Place order</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const starterProducts=[
+{id:1,name:"Wireless Headphones",category:"Electronics",price:1499,icon:"🎧",desc:"Immersive sound for music and calls."},
+{id:2,name:"Smart Watch",category:"Electronics",price:2299,icon:"⌚",desc:"A smarter way to track your day."},
+{id:3,name:"Everyday Backpack",category:"Fashion",price:999,icon:"🎒",desc:"Comfortable storage for every journey."},
+{id:4,name:"Classic Sneakers",category:"Fashion",price:1799,icon:"👟",desc:"Easy comfort with a clean design."},
+{id:5,name:"Table Lamp",category:"Home",price:799,icon:"💡",desc:"Warm light for your favourite corner."},
+{id:6,name:"Coffee Mug Set",category:"Home",price:499,icon:"☕",desc:"A lovely start to your mornings."},
+{id:7,name:"Sunglasses",category:"Accessories",price:649,icon:"🕶️",desc:"A simple finishing touch."},
+{id:8,name:"Travel Bottle",category:"Accessories",price:399,icon:"🧴",desc:"Reusable bottle for life on the go."}
+];
+let products=JSON.parse(localStorage.getItem("shopease_products")||"null")||starterProducts;
+let cart=JSON.parse(localStorage.getItem("shopease_cart")||"{}");
+let currentUser=null,activeCategory="All";
+function save(){localStorage.setItem("shopease_products",JSON.stringify(products));localStorage.setItem("shopease_cart",JSON.stringify(cart))}
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function renderFilters(){let cats=["All",...new Set(products.map(p=>p.category))];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${activeCategory===c?'active':''}" onclick="activeCategory='${c}';renderFilters();renderProducts()">${c}</button>`).join("")}
+function renderProducts(){let q=document.getElementById("searchInput").value.toLowerCase();let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img">${p.icon||"📦"}</div><div class="product-info"><span class="tag">${p.category}</span><h3>${escapeHtml(p.name)}</h3><div class="desc">${escapeHtml(p.desc||"Quality product for everyday use.")}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">Add +</button></div></div></article>`).join(""):'<p class="empty">No products found. Try another search.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addToCart(id){cart[id]=(cart[id]||0)+1;save();updateCartCount();toast("Added to cart")}
+function updateCartCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){document.getElementById("cartOverlay").style.display="flex";renderCart()}
+function closeCart(){document.getElementById("cartOverlay").style.display="none"}
+function renderCart(){let entries=Object.entries(cart).filter(([id,n])=>n>0);let el=document.getElementById("cartItems"),bottom=document.getElementById("cartBottom");if(!entries.length){el.innerHTML='<div class="empty">🛒<h3>Your cart is empty</h3><p>Add something you love.</p></div>';bottom.innerHTML="";return}
+let total=0;el.innerHTML=entries.map(([id,n])=>{let p=products.find(x=>x.id==id);if(!p)return "";total+=p.price*n;return `<div class="cart-item"><div class="cart-icon">${p.icon||"📦"}</div><div class="cart-item-info"><strong>${escapeHtml(p.name)}</strong><br><small>${money(p.price)} each</small><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${n}<button onclick="changeQty(${id},1)">+</button></div></div><strong>${money(p.price*n)}</strong></div>`}).join("");bottom.innerHTML=`<div class="total"><span>Total</span><span>${money(total)}</span></div><button class="primary full" onclick="startCheckout()">Proceed to checkout</button>`}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();updateCartCount();renderCart()}
+function openLogin(){document.getElementById("loginModal").style.display="grid"}function closeLogin(){document.getElementById("loginModal").style.display="none"}
+function login(){let email=document.getElementById("loginEmail").value.trim(),pass=document.getElementById("loginPassword").value;if(!email||!pass){toast("Enter email and password");return}currentUser={email,role:document.getElementById("loginRole").value};document.getElementById("accountBtn").textContent=currentUser.role==="admin"?"Admin":"My account";document.getElementById("adminBox").style.display=currentUser.role==="admin"?"block":"none";closeLogin();toast("Signed in as "+currentUser.role);if(currentUser.role==="admin")document.getElementById("adminBox").scrollIntoView({behavior:"smooth"})}
+function addProduct(){if(!currentUser||currentUser.role!=="admin")return;let name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value),category=document.getElementById("newCategory").value;if(!name||price<=0){toast("Enter a product name and valid price");return}products.push({id:Date.now(),name,price,category,icon:"📦",desc:"Newly added product."});save();document.getElementById("newName").value="";document.getElementById("newPrice").value="";activeCategory="All";renderFilters();renderProducts();toast("Product added")}
+function startCheckout(){if(!Object.keys(cart).length)return;closeCart();document.getElementById("checkoutModal").style.display="grid"}
+function closeCheckout(){document.getElementById("checkoutModal").style.display="none"}
+function placeOrder(){let name=document.getElementById("buyerName").value.trim(),address=document.getElementById("buyerAddress").value.trim();if(!name||!address){toast("Please enter your name and delivery address");return}let orders=JSON.parse(localStorage.getItem("shopease_orders")||"[]");let total=Object.entries(cart).reduce((sum,[id,n])=>{let p=products.find(x=>x.id==id);return sum+(p?p.price*n:0)},0);orders.push({orderId:"SE"+Date.now().toString().slice(-8),name,address,total,status:"Order placed",date:new Date().toLocaleString()});localStorage.setItem("shopease_orders",JSON.stringify(orders));cart={};save();updateCartCount();closeCheckout();toast("Order placed successfully!");}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2400)}
+renderFilters();renderProducts();updateCartCount();
+</script>
+</body>
+</html>
